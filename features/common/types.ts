@@ -42,7 +42,6 @@ export interface AppMetadata {
   work_experience_employment_types?: MetadataValueOption[];
   countryList?: MetadataValueOption[];
   social_media_platforms?: MetadataValueOption[];
-  organisation_type?: MetadataValueOption[];
   location_options?: MetadataValueOption[];
   canadian_provinces?: MetadataValueOption[];
   work_eligibility?: MetadataValueOption[];

@@ -4,7 +4,7 @@
  * ============================================================================
  */
 export const metaData = {
-  version: '1.4.1',
+  version: '1.5.0',
   data: {
     // =========================
     // Common
@@ -50,35 +50,6 @@ export const metaData = {
       { id: 1, label: 'LinkedIn', value: 'linkedin' },
       { id: 2, label: 'Portfolio Website', value: 'portfolio' },
       { id: 3, label: 'Other', value: 'other' },
-    ],
-
-    organisation_type: [
-      { id: 1, label: 'Hospital', value: 'hospital' },
-      {
-        id: 2,
-        label: 'Continuing Care Facility',
-        value: 'continuing_care_facility',
-      },
-      {
-        id: 3,
-        label: 'Medical Clinic',
-        value: 'medical_clinic',
-      },
-      {
-        id: 4,
-        label: 'Community Health Care Center',
-        value: 'community_health_care_center',
-      },
-      {
-        id: 5,
-        label: 'Home Care Agency',
-        value: 'home_care_agency',
-      },
-      {
-        id: 6,
-        label: 'Staffing Agency',
-        value: 'staffing_agency',
-      },
     ],
 
     canadian_provinces: [

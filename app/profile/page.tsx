@@ -150,7 +150,7 @@ function ProfilePageContent() {
     () =>
       organizationTypeOptions.map((item) => ({
         label: item.label,
-        value: item.value,
+        value: String(item.id),
       })),
     [organizationTypeOptions],
   );
@@ -165,7 +165,9 @@ function ProfilePageContent() {
     if (!metadataLoaded || !recruiterProfile) return;
 
     const profileOrgType =
-      recruiterProfile.organization_type ?? orgMethods.getValues("orgType");
+      recruiterProfile.organization_type_id != null
+        ? String(recruiterProfile.organization_type_id)
+        : orgMethods.getValues("orgType");
     if (profileOrgType && organizationTypeSelectOptions.length > 0) {
       const matchedOrgTypeValue = findMatchingOptionValue(
         profileOrgType,

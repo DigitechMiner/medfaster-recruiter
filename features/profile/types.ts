@@ -2,22 +2,6 @@
 // TYPES — auth, recruiter profile, documents, credentials
 // ============================================================================
 
-export type OrganizationType =
-  | "hospital"
-  | "clinic"
-  | "nursing_home"
-  | "medical_center"
-  | "pharmacy"
-  | "laboratory"
-  | "long_term_care"
-  | "home_care"
-  | "diagnostic_lab"
-  | "rehabilitation_center"
-  | "hospice"
-  | "mental_health_facility"
-  | "public_health"
-  | "other";
-
 export type RecruiterStatus = "pending" | "active" | "suspended" | "rejected";
 
 export type CanadianProvince =
@@ -40,7 +24,7 @@ export interface RecruiterProfileData {
   user_id: string;
   organization_name: string | null;
   registered_business_name: string | null;
-  organization_type: OrganizationType | null;
+  organization_type_id: number | null;
   official_email_address: string | null;
   contact_number: string | null;
   organization_website: string | null;

@@ -69,7 +69,7 @@ export default function OrganizationDetailsStep() {
 
   const orgTypeSelectOptions = organizationTypeOptions.map((item) => ({
     label: item.label,
-    value: item.value,
+    value: String(item.id),
   }));
   const provinceSelectOptions = provinceOptions.map((item) => ({
     label: item.label,

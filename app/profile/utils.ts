@@ -41,7 +41,8 @@ export function profileToOrgForm(profile: RecruiterProfile): OrgDetailsType {
     organization_photo: null,
     orgName: profile.organization_name ?? "",
     registeredBusinessName: profile.registered_business_name ?? "",
-    orgType: profile.organization_type ?? "",
+    orgType:
+      profile.organization_type_id != null ? String(profile.organization_type_id) : "",
     email: profile.official_email_address ?? "",
     website: profile.organization_website ?? "",
     contactNumber: profile.contact_number ?? "",
@@ -103,7 +104,7 @@ export function buildOrgFormData(
     "registered_business_name",
     data.registeredBusinessName ?? "",
   );
-  appendIfDirty("orgType", "organization_type", data.orgType ?? "");
+  appendIfDirty("orgType", "organization_type_id", data.orgType ?? "");
   appendIfDirty("email", "official_email_address", data.email);
   appendIfDirty("contactNumber", "contact_number", data.contactNumber);
   appendIfDirty("website", "organization_website", data.website);

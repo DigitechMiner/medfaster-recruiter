@@ -94,6 +94,7 @@ export const ENDPOINTS = {
   COMMON_METADATA: "/common/metadata",
   COMMON_DEPARTMENTS: "/common/departments-job-titles",
   COMMON_SPECIALIZATIONS: "/common/specializations",
+  COMMON_ORGANIZATION_TYPES: "/common/organization-types",
   COMMON_NOTIFICATIONS: "/common/notifications",
   COMMON_FCM_REGISTER: "/common/notifications/register",
   COMMON_DEVICE_ACTIVE: "/common/notifications/device/active",

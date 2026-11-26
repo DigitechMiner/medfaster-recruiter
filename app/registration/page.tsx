@@ -81,7 +81,7 @@ export default function Page() {
       const step1 = new FormData();
       step1.append("organization_name", s0.orgName ?? "");
       step1.append("registered_business_name", s0.registeredBusinessName ?? "");
-      step1.append("organization_type", s0.orgType ?? "");
+      step1.append("organization_type_id", s0.orgType ?? "");
       step1.append("official_email_address", s0.email ?? "");
       step1.append("contact_number", s0.contactNumber ?? "");
       step1.append("canadian_business_number", s0.businessNumber ?? "");

@@ -3,6 +3,7 @@ import { create } from "zustand";
 import {
   fetchDepartmentsAndJobTitles,
   fetchSpecializations,
+  fetchOrganizationTypes,
   fetchAppMetadata,
   MetadataOption,
   Department,
@@ -142,7 +143,7 @@ export const useMetadataStore = create<MetadataStore>((set, get) => ({
   jobTypeOptions: initialData.job_types ?? [],
   workEligibilityOptions: initialData.work_eligibility ?? [],
   shiftTypeOptions: initialData.shift_types ?? [],
-  organizationTypeOptions: initialData.organisation_type ?? [],
+  organizationTypeOptions: [],
   provinceOptions: initialData.canadian_provinces ?? [],
   countryOptions: initialData.countryList ?? [],
   loaded: false,
@@ -153,10 +154,11 @@ export const useMetadataStore = create<MetadataStore>((set, get) => ({
 
     set({ loading: true });
     try {
-      const [{ departments, jobTitles }, specializations, metaRes] =
+      const [{ departments, jobTitles }, specializations, organizationTypes, metaRes] =
         await Promise.all([
           fetchDepartmentsAndJobTitles(),
           fetchSpecializations(),
+          fetchOrganizationTypes().catch(() => [] as MetadataValueOption[]),
           fetchAppMetadata(get().metadataVersion ?? initialMetaData.version),
         ]);
 
@@ -180,7 +182,7 @@ export const useMetadataStore = create<MetadataStore>((set, get) => ({
         jobTypeOptions: meta.job_types ?? meta.jobTypes ?? [],
         workEligibilityOptions: meta.work_eligibility ?? [],
         shiftTypeOptions: meta.shift_types ?? meta.shiftTypes ?? [],
-        organizationTypeOptions: meta.organisation_type ?? [],
+        organizationTypeOptions: organizationTypes,
         provinceOptions: mergeProvinceOptionsWithCities(
           meta.canadian_provinces,
           initialData.canadian_provinces,

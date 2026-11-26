@@ -7,6 +7,7 @@ import type {
   Department,
   DepartmentsAndJobTitlesResult,
   MetadataOption,
+  MetadataValueOption,
   RegisterFcmPayload,
 } from "./types";
 
@@ -24,6 +25,13 @@ export const fetchDepartmentsAndJobTitles =
   };
 
 // ── Specializations ────────────────────────────────────────────────────────
+
+export const fetchOrganizationTypes = async (): Promise<MetadataValueOption[]> => {
+  const res = await axiosInstance.get<{
+    data: { organisation_type: MetadataValueOption[] };
+  }>(ENDPOINTS.COMMON_ORGANIZATION_TYPES);
+  return res.data.data?.organisation_type ?? [];
+};
 
 export const fetchSpecializations = async (): Promise<MetadataOption[]> => {
   const res = await axiosInstance.get<{ data: { specialization: MetadataOption[] } }>(

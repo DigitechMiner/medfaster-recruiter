@@ -77,7 +77,7 @@ export function getIncompleteProfileItems(
   if (isBlank(profile.registered_business_name)) {
     missing.push({ label: "Registered business name", tab: "organization" });
   }
-  if (isBlank(profile.organization_type)) {
+  if (profile.organization_type_id == null) {
     missing.push({ label: "Organization type", tab: "organization" });
   }
   if (isBlank(profile.official_email_address)) {
