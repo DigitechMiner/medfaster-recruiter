@@ -35,6 +35,7 @@ export function Navbar() {
   const router          = useRouter();
   const logout          = useAuthStore((s) => s.logout);
   const recruiterProfile = useAuthStore((s) => s.recruiterProfile);
+  const organizationPhotoUrl = recruiterProfile?.organization_photo_url?.trim() || null;
   const unreadCount = useAuthStore((s) => s.unreadCount);
   const ensureNotificationsLoaded = useAuthStore((s) => s.ensureNotificationsLoaded);
   const { goToCreate, completeProfileDialog } = useJobCreateGate();
@@ -212,12 +213,18 @@ export function Navbar() {
               className="flex items-center gap-3 w-full rounded-xl hover:bg-gray-50 p-1.5 transition-colors"
             >
               <div className="relative w-8 h-8 flex-shrink-0">
-                <Image
-                  src={recruiterProfile?.organization_photo_url || "/svg/Photo.svg"}
-                  alt="Profile"
-                  fill
-                  className="object-cover rounded-full border-2 border-[#F4781B]"
-                />
+                {organizationPhotoUrl ? (
+                  <Image
+                    src={organizationPhotoUrl}
+                    alt="Profile"
+                    fill
+                    className="object-cover rounded-full border-2 border-[#F4781B]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center rounded-full border-2 border-[#F4781B] bg-orange-50">
+                    <User className="h-4 w-4 text-[#F4781B]" aria-hidden />
+                  </div>
+                )}
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-white" />
               </div>
               <div className={`${isExpanded ? "block" : "hidden"} md:block flex-1 min-w-0 text-left`}>
@@ -382,13 +389,19 @@ export function Navbar() {
               className="flex items-center justify-center h-9 w-9 rounded-full transition-colors"
               aria-label="Open profile menu"
             >
-              <div className="relative w-7 h-7">
-                <Image
-                  src={recruiterProfile?.organization_photo_url || "/svg/Photo.svg"}
-                  alt="Profile"
-                  fill
-                  className="object-cover rounded-full border border-[#F4781B]"
-                />
+              <div className="relative h-7 w-7">
+                {organizationPhotoUrl ? (
+                  <Image
+                    src={organizationPhotoUrl}
+                    alt="Profile"
+                    fill
+                    className="object-cover rounded-full border border-[#F4781B]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center rounded-full border border-[#F4781B] bg-orange-50">
+                    <User className="h-3.5 w-3.5 text-[#F4781B]" aria-hidden />
+                  </div>
+                )}
               </div>
             </button>
 

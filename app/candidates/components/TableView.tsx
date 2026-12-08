@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
-import { Building2, Calendar, MapPin, Star } from 'lucide-react';
+import { Building2, Calendar, MapPin, Star, User } from 'lucide-react';
 import type { CandidateCardVM } from '@/types/view-models';
 import { addInHouseCandidate } from '@/features/jobs';
 import { DataTable } from '@/components/table/DataTable';
@@ -135,8 +135,12 @@ function PoolListRow({
     <tr onClick={() => router.push(c.href)} className="border-b border-gray-50 hover:bg-orange-50/40 cursor-pointer transition-colors group">
       <td className="py-4 px-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full overflow-hidden bg-orange-50 shrink-0 border border-gray-100">
-            <Image src={c.profile_image_url || '/svg/Photo.svg'} alt={c.full_name} width={36} height={36} className="object-cover w-full h-full" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gray-100 bg-orange-50">
+            {c.profile_image_url?.trim() ? (
+              <Image src={c.profile_image_url} alt={c.full_name} width={36} height={36} className="h-full w-full object-cover" />
+            ) : (
+              <User className="h-4 w-4 text-[#F4781B]" aria-hidden />
+            )}
           </div>
           <div className="min-w-0">
             <p className="text-sm font-bold text-gray-900">{c.full_name}</p>

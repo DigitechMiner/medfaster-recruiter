@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import { Briefcase, Clock3, Mail, Phone, MapPin } from "lucide-react";
+import { Briefcase, Clock3, Mail, Phone, MapPin, User } from "lucide-react";
 import type {
   ActionType,
   CandidateDetailProfile,
@@ -67,14 +67,18 @@ export function CandidateHero({
       </div>
       <div className="flex flex-col justify-between gap-4 lg:flex-row">
         <div className="flex flex-1 gap-4">
-          <div className="h-24 w-24 overflow-hidden rounded-lg bg-orange-50">
-            <Image
-              src={candidate.profile_image_url || "/svg/Photo.svg"}
-              alt={fullName}
-              width={96}
-              height={96}
-              className="w-full h-full object-cover"
-            />
+          <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-lg bg-orange-50">
+            {candidate.profile_image_url?.trim() ? (
+              <Image
+                src={candidate.profile_image_url}
+                alt={fullName}
+                width={96}
+                height={96}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <User className="h-10 w-10 text-[#F4781B]" aria-hidden />
+            )}
           </div>
           <div className="space-y-2">
             <h1 className="text-[34px] leading-none font-semibold text-[#242833]">
