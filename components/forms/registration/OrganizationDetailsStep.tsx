@@ -151,14 +151,14 @@ export default function OrganizationDetailsStep() {
         />
         <FormSelect
           name="city"
-          label="City"
+          label="City / Town"
           options={citySelectOptions}
           required
           placeholder={
-            selectedProvince ? "Select City" : "Select province first"
+            selectedProvince ? "Select city / town" : "Select province first"
           }
           disabled={!selectedProvince}
-          emptyMessage="No cities available for this province"
+          emptyMessage="No cities or towns available for this province"
           wrapperClassName="sm:col-span-5"
         />
         <FormInput

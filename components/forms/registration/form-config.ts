@@ -12,7 +12,7 @@ export const orgSchema = z.object({
   gstNo: z.string().min(1, "GST No is required"),
   address: z.string().min(1, "Street Address is required"),
   postalCode: z.string().min(1, "Postal Code is required"),
-  city: z.string().min(1, "City is required"),
+  city: z.string().min(1, "City / town is required"),
   province: z.string().min(1, "Province is required"),
   country: z.string().min(1, "Country is required"),
 });

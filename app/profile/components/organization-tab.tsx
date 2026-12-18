@@ -68,13 +68,15 @@ function OrganizationLocationFields({
       />
       <FormSelect
         name="city"
-        label="City"
+        label="City / Town"
         options={citySelectOptions}
         required
         className={fieldClassName}
-        placeholder={selectedProvince ? "Select City" : "Select province first"}
+        placeholder={
+          selectedProvince ? "Select city / town" : "Select province first"
+        }
         disabled={!selectedProvince}
-        emptyMessage="No cities available for this province"
+        emptyMessage="No cities or towns available for this province"
       />
       <div className="md:col-start-2">
         <FormInput name="country" label="Country" required className={fieldClassName} />

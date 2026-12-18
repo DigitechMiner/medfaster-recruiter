@@ -21,7 +21,7 @@ export interface MetadataValueOption {
   label: string;
   value: string;
   abvName?: string;
-  cities?: { id: number; label: string; value: string }[];
+  cities?: { id: number; label: string; value: string; type?: string }[];
   [key: string]: unknown;
 }
 

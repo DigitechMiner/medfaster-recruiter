@@ -295,7 +295,7 @@ export function JobDetailDrawer({ job, onClose }: JobDetailDrawerProps) {
               />
               <DetailField label="Department" loading={infoLoading} value={jobInfo?.department} />
               <DetailField label="Job Type" loading={infoLoading} value={jobTypeLabel} />
-              <DetailField label="City" loading={infoLoading} value={jobInfo?.city} />
+              <DetailField label="City / Town" loading={infoLoading} value={jobInfo?.city} />
               <DetailField
                 label="Province"
                 loading={infoLoading}

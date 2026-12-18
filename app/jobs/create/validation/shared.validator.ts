@@ -58,7 +58,7 @@ function validateLocation(payload: JobCreatePayload, push: PushError) {
   }
 
   if (isEmpty(payload.city)) {
-    push("city", "City is required.");
+    push("city", "City / town is required.");
   }
 
   if (isEmpty(payload.postal_code)) {

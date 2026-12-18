@@ -73,7 +73,10 @@ interface JobFormSelectOption {
   key?: string;
   disabled?: boolean;
   className?: string;
+  /** Kept for callers; rendered as menu-only trailing text when set. */
   suffix?: ReactNode;
+  typeLabel?: string;
+  trailing?: ReactNode;
 }
 
 interface JobFormSelectProps {
@@ -137,9 +140,9 @@ export function JobFormSelect({
                 value={option.value}
                 disabled={option.disabled}
                 className={option.className}
+                trailing={option.trailing ?? option.typeLabel ?? option.suffix}
               >
                 {option.label}
-                {option.suffix}
               </SelectItem>
             ))
           ) : (

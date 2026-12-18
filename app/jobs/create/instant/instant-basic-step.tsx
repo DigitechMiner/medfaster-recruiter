@@ -536,14 +536,14 @@ export function InstantBasicStep({
 
         <JobFormSelect
           id="city"
-          label="City"
+          label="City / Town"
           value={formData.city || ""}
           onValueChange={(value) => updateFormData({ city: value })}
           options={cityOptions}
           placeholder={
-            formData.province ? "Select City" : "Select province first"
+            formData.province ? "Select city / town" : "Select province first"
           }
-          emptyOptionsMessage="No cities available for this province"
+          emptyOptionsMessage="No cities or towns available for this province"
           disabled={!formData.province}
           triggerClassName="h-11"
           required

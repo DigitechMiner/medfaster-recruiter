@@ -19,6 +19,9 @@ import {
 interface SelectOption {
   label: string;
   value: string;
+  /** Secondary label shown in the menu only (e.g. City / Town). */
+  typeLabel?: string;
+  trailing?: string;
 }
 
 interface FormSelectProps {
@@ -67,7 +70,11 @@ export default function FormSelect({
               <SelectContent>
                 {options.length > 0 ? (
                   options.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
+                    <SelectItem
+                      key={option.value}
+                      value={option.value}
+                      trailing={option.trailing ?? option.typeLabel}
+                    >
                       {option.label}
                     </SelectItem>
                   ))

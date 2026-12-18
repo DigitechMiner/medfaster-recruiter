@@ -99,7 +99,7 @@ export function getIncompleteProfileItems(
     missing.push({ label: "Province", tab: "organization" });
   }
   if (isBlank(profile.city)) {
-    missing.push({ label: "City", tab: "organization" });
+    missing.push({ label: "City / Town", tab: "organization" });
   }
   if (isBlank(profile.country)) {
     missing.push({ label: "Country", tab: "organization" });
